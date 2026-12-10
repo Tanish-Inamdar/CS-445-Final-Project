@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "description": "Ideal synthetic geometry check, not real-world accuracy. Fits A-D only; scores E-H.",
+  "scenes": [
+    {
+      "scene": "room01",
+      "mean_held_out_error_px": 7.1751634583611974e-06,
+      "max_held_out_error_px": 1.3308641678563654e-05
+    },
+    {
+      "scene": "room02",
+      "mean_held_out_error_px": 1.1746872821053082e-05,
+      "max_held_out_error_px": 1.7610379013045475e-05
+    },
+    {
+      "scene": "room03",
+      "mean_held_out_error_px": 1.4414617263948672e-05,
+      "max_held_out_error_px": 2.0332098242609497e-05
+    },
+    {
+      "scene": "room04",
+      "mean_held_out_error_px": 7.6237592172918074e-06,
+      "max_held_out_error_px": 1.1057406585677386e-05
+    },
+    {
+      "scene": "room05",
+      "mean_held_out_error_px": 8.338030362208343e-06,
+      "max_held_out_error_px": 1.0248966502087375e-05
+    }
+  ]
+}

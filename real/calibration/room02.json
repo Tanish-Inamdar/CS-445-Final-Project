@@ -1,0 +1,111 @@
+{
+  "id": "real_room02",
+  "source": "livingroom1",
+  "image": "real/rooms/room02.jpg",
+  "image_width": 4032,
+  "image_height": 3024,
+  "calibration": {
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "world_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        2.0,
+        0.0
+      ],
+      [
+        2.0,
+        2.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "image_points": [
+      [
+        805,
+        2855
+      ],
+      [
+        3850,
+        2730
+      ],
+      [
+        2866,
+        1711
+      ],
+      [
+        1317,
+        1746
+      ]
+    ]
+  },
+  "test": {
+    "labels": [
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "world_points": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.5,
+        0.5
+      ],
+      [
+        0.4,
+        1.4
+      ],
+      [
+        1.6,
+        1.6
+      ]
+    ],
+    "image_points": [
+      [
+        2188,
+        2081
+      ],
+      [
+        2868,
+        2349
+      ],
+      [
+        1598,
+        1929
+      ],
+      [
+        2638,
+        1835
+      ]
+    ]
+  },
+  "height_reference": {
+    "height_meters": 0.98,
+    "world_base": [
+      0,
+      2.22
+    ],
+    "base_pixel": [
+      1335,
+      1689
+    ],
+    "top_pixel": [
+      1288,
+      942
+    ]
+  },
+  "notes": "World coordinates are a suggested tape layout; replace with measured coordinates. Never treat null values as annotations."
+}

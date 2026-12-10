@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "synthetic_rooms": 5,
+  "real_photographs": 0,
+  "furniture_assets": 3,
+  "calibration_points_per_scene": 4,
+  "held_out_points_per_scene": 4,
+  "license": "CC0-1.0 for original generated images and annotations",
+  "generator": "tools/generate.py",
+  "seed": "deterministic; no random sampling"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "chair",
+    "image": "furniture/chair.png",
+    "width_m": 0.8,
+    "depth_m": 0.75,
+    "height_m": 0.9,
+    "dimensions_source": "assumed synthetic design",
+    "anchor_pixel": [
+      72.0,
+      121.60349491561021
+    ],
+    "height_top_pixel": [
+      71.99999999999994,
+      27.491002538126565
+    ],
+    "height_pixels": 94.11249237748365,
+    "anchor_definition": "projection of footprint center on floor; may lie inside silhouette",
+    "view": "fixed front-right elevated view; 2D rotation does not simulate a new 3D view"
+  },
+  {
+    "id": "sofa",
+    "image": "furniture/sofa.png",
+    "width_m": 1.9,
+    "depth_m": 0.85,
+    "height_m": 0.85,
+    "dimensions_source": "assumed synthetic design",
+    "anchor_pixel": [
+      125.0,
+      125.60349491561021
+    ],
+    "height_top_pixel": [
+      125.0,
+      36.98667241206988
+    ],
+    "height_pixels": 88.61682250354033,
+    "anchor_definition": "projection of footprint center on floor; may lie inside silhouette",
+    "view": "fixed front-right elevated view; 2D rotation does not simulate a new 3D view"
+  },
+  {
+    "id": "table",
+    "image": "furniture/table.png",
+    "width_m": 1.1,
+    "depth_m": 0.65,
+    "height_m": 0.45,
+    "dimensions_source": "assumed synthetic design",
+    "anchor_pixel": [
+      82.0,
+      77.60349491561021
+    ],
+    "height_top_pixel": [
+      82.00000000000006,
+      31.790470547043185
+    ],
+    "height_pixels": 45.81302436856703,
+    "anchor_definition": "projection of footprint center on floor; may lie inside silhouette",
+    "view": "fixed front-right elevated view; 2D rotation does not simulate a new 3D view"
+  }
+]
