@@ -1,6 +1,17 @@
-# AR Furniture Placement dataset
+# AR Furniture Placement
 
 Ready-to-use original synthetic development data for the CS 445 proposal. **No real photographs are included.** Five synthetic views are camera variations of one constructed floor scene, not five real rooms. These assets support implementation and ideal geometry tests; they cannot establish real-world performance or photorealism.
+
+## Run the placement demo
+
+From the repository root, install the shared dependencies and render the geometry and baseline comparisons.
+
+```sh
+python -m pip install -r requirements.txt
+python tools/place_furniture.py --all
+```
+
+[Placement guide](docs/furniture_placement.md) · [Synthetic comparison sheet](examples/furniture_placement/batch/comparison_sheet.jpg)
 
 ## Included
 
@@ -9,8 +20,9 @@ Ready-to-use original synthetic development data for the CS 445 proposal. **No r
 - `furniture/`: transparent chair, sofa, and table PNGs plus dimensions and anchors in `metadata.json`. These are stylized original renders with assumed physical dimensions.
 - `masks/`: binary visible-floor and foreground-object masks for each scene. White means member of the mask; black means background. The foreground pedestal is an occlusion exercise.
 - `previews/`: illustrative upright chair placements with foreground compositing, plus a contact sheet. These are demos, not independent ground-truth composite targets.
-- `real/calibration/`: five unfilled templates. Null pixels and measurements must be filled from actual photographs.
-- `tools/`: deterministic generation and validation scripts.
+- `real/calibration/`: calibration annotations for six room views. Each JSON names its corresponding photo under `real/rooms/`.
+- `ar_furniture/`: reusable furniture placement, resizing, rotation, and baseline code.
+- `tools/`: placement demo and deterministic dataset generation and validation scripts.
 
 ## Coordinate and annotation conventions
 
@@ -22,7 +34,7 @@ Furniture dimensions are assumed design values, not product measurements. `ancho
 
 Height-reference top and base pixels come from the same pinhole camera as the floor. For development, the full camera allows an exact height check. For real photographs, transferring height to other locations requires additional geometric assumptions or a vertical vanishing point; a constant pixels-per-meter ratio across the image is only an approximation.
 
-## Run
+## Run the dataset tools
 
 Install Python dependencies from `requirements.txt`, then:
 

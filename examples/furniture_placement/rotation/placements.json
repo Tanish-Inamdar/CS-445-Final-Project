@@ -1,0 +1,54 @@
+[
+  {
+    "scene": "room01",
+    "furniture": "chair",
+    "world_xy": [
+      1.4,
+      0.7
+    ],
+    "anchor_pixel": [
+      518.908722267706,
+      421.1727315804309
+    ],
+    "angle_deg": 25.0,
+    "target_height_px": 132.60762424789826,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        112.92691415211438,
+        129.1780037818241,
+        281.3470764160157
+      ],
+      [
+        2.5645504472768166,
+        -6.4114017277163855,
+        430.96655273437506
+      ],
+      [
+        -0.060350035085503156,
+        0.15087503471871308,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.277017741643128,
+        0.5954831525279921,
+        354.55061235863155
+      ],
+      [
+        -0.5954831525279921,
+        1.277017741643128,
+        308.7576981094021
+      ]
+    ],
+    "files": {
+      "geometry": "room01_chair_geometry.png",
+      "baseline": "room01_chair_baseline.png",
+      "layer": "room01_chair_layer.png",
+      "comparison": "room01_chair_comparison.jpg"
+    }
+  }
+]
