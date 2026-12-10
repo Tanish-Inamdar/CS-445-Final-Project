@@ -1,0 +1,782 @@
+[
+  {
+    "scene": "room01",
+    "furniture": "chair",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.9999949804116,
+      391.6642916004622
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 124.1682910027254,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        112.92691415211438,
+        129.1780037818241,
+        281.3470764160157
+      ],
+      [
+        2.5645504472768166,
+        -6.4114017277163855,
+        430.96655273437506
+      ],
+      [
+        -0.060350035085503156,
+        0.15087503471871308,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.319360351277155,
+        0.0,
+        385.0060496884564
+      ],
+      [
+        -0.0,
+        1.319360351277155,
+        231.225461832073
+      ]
+    ],
+    "files": {
+      "geometry": "room01_chair_geometry.png",
+      "baseline": "room01_chair_baseline.png",
+      "layer": "room01_chair_layer.png",
+      "comparison": "room01_chair_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room01",
+    "furniture": "sofa",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.9999949804116,
+      391.6642916004622
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 117.2700526136851,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        112.92691415211438,
+        129.1780037818241,
+        281.3470764160157
+      ],
+      [
+        2.5645504472768166,
+        -6.4114017277163855,
+        430.96655273437506
+      ],
+      [
+        -0.060350035085503156,
+        0.15087503471871308,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.3233384960175032,
+        0.0,
+        314.5826829782237
+      ],
+      [
+        -0.0,
+        1.3233384960175032,
+        225.4483515442965
+      ]
+    ],
+    "files": {
+      "geometry": "room01_sofa_geometry.png",
+      "baseline": "room01_sofa_baseline.png",
+      "layer": "room01_sofa_layer.png",
+      "comparison": "room01_sofa_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room01",
+    "furniture": "table",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.9999949804116,
+      391.6642916004622
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 62.0841455013627,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        112.92691415211438,
+        129.1780037818241,
+        281.3470764160157
+      ],
+      [
+        2.5645504472768166,
+        -6.4114017277163855,
+        430.96655273437506
+      ],
+      [
+        -0.060350035085503156,
+        0.15087503471871308,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.355163653940287,
+        0.0,
+        368.87657535730807
+      ],
+      [
+        -0.0,
+        1.355163653940287,
+        286.4988558720874
+      ]
+    ],
+    "files": {
+      "geometry": "room01_table_geometry.png",
+      "baseline": "room01_table_baseline.png",
+      "layer": "room01_table_layer.png",
+      "comparison": "room01_table_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room02",
+    "furniture": "chair",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999052141095,
+      392.625950925685
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 124.22001694425333,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        199.01401336856856,
+        4.263399086018129,
+        401.2470703124999
+      ],
+      [
+        2.86121014449379,
+        5.7224440333231525,
+        485.8996887207032
+      ],
+      [
+        0.08647532995247269,
+        0.17295070068225324,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.3199099695076495,
+        0.0,
+        384.96647271686015
+      ],
+      [
+        -0.0,
+        1.3199099695076495,
+        232.12028565959832
+      ]
+    ],
+    "files": {
+      "geometry": "room02_chair_geometry.png",
+      "baseline": "room02_chair_baseline.png",
+      "layer": "room02_chair_layer.png",
+      "comparison": "room02_chair_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room02",
+    "furniture": "sofa",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999052141095,
+      392.625950925685
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 117.31890489179482,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        199.01401336856856,
+        4.263399086018129,
+        401.2470703124999
+      ],
+      [
+        2.86121014449379,
+        5.7224440333231525,
+        485.8996887207032
+      ],
+      [
+        0.08647532995247269,
+        0.17295070068225324,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.323889771460806,
+        0.0,
+        314.5137690888102
+      ],
+      [
+        -0.0,
+        1.323889771460806,
+        226.34076874717928
+      ]
+    ],
+    "files": {
+      "geometry": "room02_sofa_geometry.png",
+      "baseline": "room02_sofa_baseline.png",
+      "layer": "room02_sofa_layer.png",
+      "comparison": "room02_sofa_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room02",
+    "furniture": "table",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999052141095,
+      392.625950925685
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 62.110008472126665,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        199.01401336856856,
+        4.263399086018129,
+        401.2470703124999
+      ],
+      [
+        2.86121014449379,
+        5.7224440333231525,
+        485.8996887207032
+      ],
+      [
+        0.08647532995247269,
+        0.17295070068225324,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.3557281870860556,
+        0.0,
+        368.8302791803544
+      ],
+      [
+        -0.0,
+        1.3557281870860556,
+        287.41670545220285
+      ]
+    ],
+    "files": {
+      "geometry": "room02_table_geometry.png",
+      "baseline": "room02_table_baseline.png",
+      "layer": "room02_table_layer.png",
+      "comparison": "room02_table_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room03",
+    "furniture": "chair",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      480.00000869257633,
+      383.690068461982
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 120.6258804002326,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        163.40283203124997,
+        77.72019206597322,
+        316.59716796875006
+      ],
+      [
+        -9.856112524969954e-15,
+        -29.792764330321624,
+        475.6087951660157
+      ],
+      [
+        -2.4956443804452738e-17,
+        0.16191704576233468,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.2817201771301965,
+        0.0,
+        387.71615593920217
+      ],
+      [
+        -0.0,
+        1.2817201771301965,
+        227.8284154190951
+      ]
+    ],
+    "files": {
+      "geometry": "room03_chair_geometry.png",
+      "baseline": "room03_chair_baseline.png",
+      "layer": "room03_chair_layer.png",
+      "comparison": "room03_chair_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room03",
+    "furniture": "sofa",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      480.00000869257633,
+      383.690068461982
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 113.92444260021969,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        163.40283203124997,
+        77.72019206597322,
+        316.59716796875006
+      ],
+      [
+        -9.856112524969954e-15,
+        -29.792764330321624,
+        475.6087951660157
+      ],
+      [
+        -2.4956443804452738e-17,
+        0.16191704576233468,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.2855848289490215,
+        0.0,
+        319.30190507394866
+      ],
+      [
+        -0.0,
+        1.2855848289490215,
+        222.21612093549794
+      ]
+    ],
+    "files": {
+      "geometry": "room03_sofa_geometry.png",
+      "baseline": "room03_sofa_baseline.png",
+      "layer": "room03_sofa_layer.png",
+      "comparison": "room03_sofa_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room03",
+    "furniture": "table",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      480.00000869257633,
+      383.690068461982
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 60.3129402001163,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        163.40283203124997,
+        77.72019206597322,
+        316.59716796875006
+      ],
+      [
+        -9.856112524969954e-15,
+        -29.792764330321624,
+        475.6087951660157
+      ],
+      [
+        -2.4956443804452738e-17,
+        0.16191704576233468,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.3165020434996182,
+        0.0,
+        372.04684112560767
+      ],
+      [
+        -0.0,
+        1.3165020434996182,
+        281.5249088228689
+      ]
+    ],
+    "files": {
+      "geometry": "room03_table_geometry.png",
+      "baseline": "room03_table_baseline.png",
+      "layer": "room03_table_layer.png",
+      "comparison": "room03_table_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room04",
+    "furniture": "chair",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.9999947287828,
+      404.43499681182203
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 143.0878052584251,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        85.91919598245853,
+        166.81013735933655,
+        248.7471466064453
+      ],
+      [
+        -3.0521750150230718,
+        4.360203529492548,
+        421.22247314453125
+      ],
+      [
+        -0.10439976485418606,
+        0.14914244288607348,
+        0.9999999999999999
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.5203912003998608,
+        0.0,
+        370.5318282999928
+      ],
+      [
+        -0.0,
+        1.5203912003998608,
+        219.55011320425905
+      ]
+    ],
+    "files": {
+      "geometry": "room04_chair_geometry.png",
+      "baseline": "room04_chair_baseline.png",
+      "layer": "room04_chair_layer.png",
+      "comparison": "room04_chair_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room04",
+    "furniture": "sofa",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.9999947287828,
+      404.43499681182203
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 135.13848274406814,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        85.91919598245853,
+        166.81013735933655,
+        248.7471466064453
+      ],
+      [
+        -3.0521750150230718,
+        4.360203529492548,
+        421.22247314453125
+      ],
+      [
+        -0.10439976485418606,
+        0.14914244288607348,
+        0.9999999999999999
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.5249754947901593,
+        0.0,
+        289.3780578800129
+      ],
+      [
+        -0.0,
+        1.5249754947901593,
+        212.8927450055161
+      ]
+    ],
+    "files": {
+      "geometry": "room04_sofa_geometry.png",
+      "baseline": "room04_sofa_baseline.png",
+      "layer": "room04_sofa_layer.png",
+      "comparison": "room04_sofa_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room04",
+    "furniture": "table",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.9999947287828,
+      404.43499681182203
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 71.54390262921255,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        85.91919598245853,
+        166.81013735933655,
+        248.7471466064453
+      ],
+      [
+        -3.0521750150230718,
+        4.360203529492548,
+        421.22247314453125
+      ],
+      [
+        -0.10439976485418606,
+        0.14914244288607348,
+        0.9999999999999999
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.5616498499125469,
+        0.0,
+        351.9447070359539
+      ],
+      [
+        -0.0,
+        1.5616498499125469,
+        283.24551062417027
+      ]
+    ],
+    "files": {
+      "geometry": "room04_table_geometry.png",
+      "baseline": "room04_table_baseline.png",
+      "layer": "room04_table_layer.png",
+      "comparison": "room04_table_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room05",
+    "furniture": "chair",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999622636005,
+      397.78066740083415
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 117.00230118275908,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        177.71849504154994,
+        37.72860183363359,
+        373.13766479492165
+      ],
+      [
+        7.459598180367693,
+        24.86537241611307,
+        455.44094848632824
+      ],
+      [
+        0.0522041943357718,
+        0.1740140687838352,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.24321753921323,
+        0.0,
+        390.48833340300746
+      ],
+      [
+        -0.0,
+        1.24321753921323,
+        246.6010696921207
+      ]
+    ],
+    "files": {
+      "geometry": "room05_chair_geometry.png",
+      "baseline": "room05_chair_baseline.png",
+      "layer": "room05_chair_layer.png",
+      "comparison": "room05_chair_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room05",
+    "furniture": "sofa",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999622636005,
+      397.78066740083415
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 110.50217333927245,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        177.71849504154994,
+        37.72860183363359,
+        373.13766479492165
+      ],
+      [
+        7.459598180367693,
+        24.86537241611307,
+        455.44094848632824
+      ],
+      [
+        0.0522041943357718,
+        0.1740140687838352,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.2469660976036212,
+        0.0,
+        324.1292340259074
+      ],
+      [
+        -0.0,
+        1.2469660976036212,
+        241.1573675005394
+      ]
+    ],
+    "files": {
+      "geometry": "room05_sofa_geometry.png",
+      "baseline": "room05_sofa_baseline.png",
+      "layer": "room05_sofa_layer.png",
+      "comparison": "room05_sofa_comparison.jpg"
+    }
+  },
+  {
+    "scene": "room05",
+    "furniture": "table",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999622636005,
+      397.78066740083415
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 58.50115059137954,
+    "baseline_height_px": 120.0,
+    "height_method": "approximate_reference_height",
+    "comparison_label": "GEOMETRY (approx. height)",
+    "floor_homography": [
+      [
+        177.71849504154994,
+        37.72860183363359,
+        373.13766479492165
+      ],
+      [
+        7.459598180367693,
+        24.86537241611307,
+        455.44094848632824
+      ],
+      [
+        0.0522041943357718,
+        0.1740140687838352,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.2769545647267508,
+        0.0,
+        375.2897219187665
+      ],
+      [
+        -0.0,
+        1.2769545647267508,
+        298.6845303295965
+      ]
+    ],
+    "files": {
+      "geometry": "room05_table_geometry.png",
+      "baseline": "room05_table_baseline.png",
+      "layer": "room05_table_layer.png",
+      "comparison": "room05_table_comparison.jpg"
+    }
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "scene": "room02",
+    "furniture": "sofa",
+    "world_xy": [
+      1.0,
+      1.0
+    ],
+    "anchor_pixel": [
+      479.99999052141095,
+      392.625950925685
+    ],
+    "angle_deg": 0.0,
+    "target_height_px": 135.0,
+    "baseline_height_px": 120.0,
+    "height_method": "supplied_pixel_height",
+    "comparison_label": "GEOMETRY (supplied height)",
+    "floor_homography": [
+      [
+        199.01401336856856,
+        4.263399086018129,
+        401.2470703124999
+      ],
+      [
+        2.86121014449379,
+        5.7224440333231525,
+        485.8996887207032
+      ],
+      [
+        0.08647532995247269,
+        0.17295070068225324,
+        1.0
+      ]
+    ],
+    "source_to_image": [
+      [
+        1.5234127808476388,
+        0.0,
+        289.5733929154561
+      ],
+      [
+        -0.0,
+        1.5234127808476388,
+        201.279981452113
+      ]
+    ],
+    "files": {
+      "geometry": "room02_sofa_geometry.png",
+      "baseline": "room02_sofa_baseline.png",
+      "layer": "room02_sofa_layer.png",
+      "comparison": "room02_sofa_comparison.jpg"
+    }
+  }
+]
