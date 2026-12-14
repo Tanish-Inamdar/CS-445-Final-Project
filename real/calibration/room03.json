@@ -107,5 +107,5 @@
       894
     ]
   },
-  "notes": "World coordinates are a suggested tape layout; replace with measured coordinates. Never treat null values as annotations."
+  "notes": "World coordinates are the measured tape layout in this photo: A-D form a 2 x 2 m square, E-H are held-out floor markers, and the 0.98 m stick stands at (0, 2.22) m. Floor marker pixels are the tips of the red tape markers; the stick base and top pixels are the bottom and top of the stick. Clicked with tools/room_selection_tool.py."
 }
