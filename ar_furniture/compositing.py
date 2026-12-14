@@ -29,9 +29,10 @@ def contact_shadow(room_shape, anchor_pixel, furniture_alpha,
     furniture_width = visible_columns[-1] - visible_columns[0] + 1
 
     # Flatten the ellipse vertically so it looks like it lies on the floor.
-    axis_x = max(1, round(furniture_width * width_ratio))
-    axis_y = max(1, round(axis_x * flatten))
-    center = (round(anchor[0]), round(anchor[1]))
+    # OpenCV needs plain ints, and NumPy 1.x round() returns floats.
+    axis_x = max(1, int(round(furniture_width * width_ratio)))
+    axis_y = max(1, int(round(axis_x * flatten)))
+    center = (int(round(anchor[0])), int(round(anchor[1])))
     cv2.ellipse(shadow, center, (axis_x, axis_y), 0, 0, 360, 1.0, -1)
 
     kernel_size = 2 * max(1, int(axis_x * blur_ratio)) + 1
