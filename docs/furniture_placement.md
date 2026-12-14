@@ -20,7 +20,8 @@ python tools/place_furniture.py --furniture chair --world 1 1 --angle 15
 python tools/place_furniture.py --interactive
 ```
 
-- `--world X Y` sets the floor anchor in meters. With `--interactive`, click the desired pixel and press Enter. Esc or closing the window cancels. The window requires desktop OpenCV.
+- `--world X Y` sets the floor anchor in meters. With `--interactive`, click the desired pixel and press Enter. Scroll to zoom, right-click to undo, and press Esc or close the window to cancel. The window requires desktop OpenCV.
+- `--blend` saves Leo’s blended image for a scripted run and adds a third comparison panel. Interactive runs always save this panel. Scenes with an annotated occlusion mask use it for the blended preview.
 - `--height-px` accepts Member 2’s predicted height for that furniture item and location. With `--all`, a supplied value applies to every placement.
 - `--baseline-height` sets the fixed height from the anchor to the top. The default is 120 pixels.
 - `--angle` rotates the cutout counterclockwise on screen. The default is zero so the furniture stays upright.
@@ -28,11 +29,14 @@ python tools/place_furniture.py --interactive
 
 ### Real-room annotations
 
-The repository has six calibration JSON files under `real/calibration/`. Each JSON names its photo under `real/rooms/`, and the demo checks that the photo dimensions match the annotation. Once the matching photo is available, choose a floor location explicitly because these JSON files omit a default placement.
+The repository includes six room photos and their corresponding calibration JSON files. Pick the anchor interactively or supply it with `--world`.
 
 ```sh
-python tools/place_furniture.py --scene real/calibration/room01.json --furniture chair --world 1 1
+python tools/place_furniture.py --scene real/calibration/room01.json --furniture chair --interactive
+python tools/place_furniture.py --scene real/calibration/room01.json --furniture chair --world 1 1 --blend
 ```
+
+Marco’s annotation tool updates the calibration points and height-reference pixels in the same JSON that the demo reads. Run `python tools/room_selection_tool.py room01` to mark the points again.
 
 ## How placement works
 
@@ -66,7 +70,7 @@ baseline = baseline_resize_and_paste(
 preview = alpha_composite(room, geometry)
 ```
 
-Member 4 can use `geometry.layer` for compositing and `geometry.source_to_image` for the 2 × 3 affine transform. For a quick occlusion preview, the basic compositor accepts a room-size uint8 grayscale foreground mask. White preserves the room, and black allows furniture to show.
+Leo’s compositor uses `geometry.layer` for blending and accepts an optional room-size uint8 grayscale foreground mask. The placement also exposes `geometry.source_to_image` for the 2 × 3 affine transform.
 
 Both sides of the comparison use the same anchor, rotation, and simple compositing. The difference is object size. The demo fits the homography using the calibration points only. With no supplied height, it uses the vertical reference and the ratio of floor homography denominators to approximate scale. Member 2’s calibrated height is the input for the final experiment. The held-out points remain available for the group’s separate placement-error evaluation.
 
@@ -77,8 +81,4 @@ Both sides of the comparison use the same anchor, rotation, and simple compositi
 - [Supplied-height example](../examples/furniture_placement/supplied_height/room02_sofa_comparison.jpg) with 135 pixels as a demo input.
 - [Verification report](../examples/furniture_placement/verification_report.json) records the execution commands, test results, and output checks.
 
-The examples use the shared synthetic dataset. Real-room verification needs the matching photographs and the group’s final calibration inputs.
-
-## Generative-AI assistance
-
-OpenAI Codex helped draft and revise the placement code, tests, and documentation, including the affine transform, alpha interpolation, and resize-and-paste comparison. Codex also helped create the synthetic dataset and generator and ran the checks that reproduce the saved examples. It reorganized the placement code into the shared project layout and updated the run instructions.
+- [Real-room evaluation](../examples/real_room_evaluation/README.md), including held-out errors and the comparison sheet.

@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "synthetic_rooms": 5,
-  "real_photographs": 0,
+  "real_photographs": 6,
   "furniture_assets": 3,
   "calibration_points_per_scene": 4,
   "held_out_points_per_scene": 4,

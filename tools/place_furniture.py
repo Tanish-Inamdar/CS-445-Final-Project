@@ -13,7 +13,8 @@ if not __package__:
     # A direct script run starts with only tools/ on the import path.
     sys.path.insert(0, str(DEFAULT_DATASET))
 
-from ar_furniture import placement
+from ar_furniture import compositing, placement
+from tools import room_selection_tool
 
 DEFAULT_OUTPUT = DEFAULT_DATASET / 'output' / 'furniture_placement'
 DEFAULT_BASELINE_HEIGHT = 120.0
@@ -29,6 +30,13 @@ def read_image(path, flags=cv2.IMREAD_COLOR):
 def save_image(path, image):
     if not cv2.imwrite(str(path), image):
         raise OSError(f'Could not save image: {path}')
+
+
+def read_foreground_mask(root, annotation):
+    mask_path = annotation.get('occlusion_mask')
+    if mask_path:
+        return read_image(root / mask_path, cv2.IMREAD_GRAYSCALE)
+    return None
 
 
 def fit_floor_homography(calibration):
@@ -79,34 +87,27 @@ def approximate_height(H, reference, world_xy, furniture_height_m):
 
 
 def select_pixel(room):
-    window_name = 'Click placement; Enter accepts; Esc cancels'
-    selected = []
+    points = room_selection_tool.select_points(room, ('placement',), 'Furniture placement')
+    if points is None:
+        return None
+    return np.asarray(points['placement'], dtype=np.float64)
 
-    def click(event, x, y, flags, param):
-        if event == cv2.EVENT_LBUTTONDOWN:
-            selected[:] = [x, y]
 
-    cv2.namedWindow(window_name)
-    cv2.setMouseCallback(window_name, click)
-    try:
-        while True:
-            preview = room.copy()
-            if selected:
-                cv2.circle(preview, tuple(selected), 6, (0, 0, 255), -1)
-            cv2.imshow(window_name, preview)
-            key = cv2.waitKey(20) & 255
-
-            if key == 27 or cv2.getWindowProperty(window_name, cv2.WND_PROP_VISIBLE) < 1:
-                return None
-            if key in (10, 13) and selected:
-                return np.array(selected, dtype=np.float64)
-    finally:
-        cv2.destroyAllWindows()
+def comparison_panel(image, label):
+    height, width = image.shape[:2]
+    if width > 960:
+        panel_height = max(1, round(height * 960 / width))
+        panel = cv2.resize(image, (960, panel_height), interpolation=cv2.INTER_AREA)
+    else:
+        panel = image.copy()
+    cv2.putText(panel, label, (20, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2)
+    return panel
 
 
 def run(args):
     root = args.dataset.resolve()
     output_dir = args.output.resolve()
+    use_compositing = args.blend or args.interactive
     assets = json.loads((root / 'furniture/metadata.json').read_text())
     if args.all:
         scene_files = sorted((root / 'synthetic').glob('*.json'))
@@ -149,6 +150,7 @@ def run(args):
                                  'Use --world X Y or --interactive.')
             world_xy = default_placement['world_base']
         world_xy = placement.finite_array(world_xy, (2,), 'world_xy')
+        foreground_mask = read_foreground_mask(root, annotation) if use_compositing else None
 
         for metadata in assets:
             furniture = read_image(root / metadata['image'], cv2.IMREAD_UNCHANGED)
@@ -175,25 +177,32 @@ def run(args):
             baseline_image = placement.alpha_composite(room, baseline)
             name = f"{annotation['id']}_{metadata['id']}"
 
-            geometry_file = f'{name}_geometry.png'
-            baseline_file = f'{name}_baseline.png'
-            layer_file = f'{name}_layer.png'
-            comparison_file = f'{name}_comparison.jpg'
+            files = {
+                'geometry': f'{name}_geometry.png',
+                'baseline': f'{name}_baseline.png',
+                'layer': f'{name}_layer.png',
+                'comparison': f'{name}_comparison.jpg',
+            }
             output_dir.mkdir(parents=True, exist_ok=True)
-            save_image(output_dir / geometry_file, geometry_image)
-            save_image(output_dir / baseline_file, baseline_image)
-            save_image(output_dir / layer_file, geometry.layer)
+            save_image(output_dir / files['geometry'], geometry_image)
+            save_image(output_dir / files['baseline'], baseline_image)
+            save_image(output_dir / files['layer'], geometry.layer)
 
-            left = geometry_image.copy()
-            right = baseline_image.copy()
-            cv2.putText(left, geometry_label, (20, 30), cv2.FONT_HERSHEY_SIMPLEX,
-                        0.7, (20, 20, 20), 2)
-            cv2.putText(right, 'BASELINE (fixed screen height)', (20, 30),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2)
-            comparison = np.hstack([left, right])
-            save_image(output_dir / comparison_file, comparison)
+            panels = [
+                comparison_panel(geometry_image, geometry_label),
+                comparison_panel(baseline_image, 'BASELINE (fixed screen height)'),
+            ]
+            if use_compositing:
+                blended = compositing.composite(room, geometry, foreground_mask)
+                files['blended'] = f'{name}_blended.png'
+                save_image(output_dir / files['blended'], blended)
+                panels.append(comparison_panel(blended, 'GEOMETRY + BLENDING'))
+
+            comparison = np.hstack(panels)
+            save_image(output_dir / files['comparison'], comparison)
             if metadata['id'] == 'chair':
-                thumbnails.append(cv2.resize(comparison, (960, 360)))
+                thumbnail_height = max(1, round(comparison.shape[0] * 960 / comparison.shape[1]))
+                thumbnails.append(cv2.resize(comparison, (960, thumbnail_height)))
 
             record = {
                 'scene': annotation['id'],
@@ -207,12 +216,7 @@ def run(args):
                 'comparison_label': geometry_label,
                 'floor_homography': H.tolist(),
                 'source_to_image': geometry.source_to_image.tolist(),
-                'files': {
-                    'geometry': geometry_file,
-                    'baseline': baseline_file,
-                    'layer': layer_file,
-                    'comparison': comparison_file,
-                },
+                'files': files,
             }
             records.append(record)
 
@@ -235,7 +239,10 @@ def main():
     parser.add_argument('--baseline-height', type=float, default=DEFAULT_BASELINE_HEIGHT)
     parser.add_argument('--angle', type=float, default=0.0)
     parser.add_argument('--all', action='store_true', help='Render every synthetic scene and asset')
-    parser.add_argument('--interactive', action='store_true')
+    parser.add_argument('--interactive', action='store_true',
+                        help='Pick the placement point and save a blended preview')
+    parser.add_argument('--blend', action='store_true',
+                        help='Save the blended preview for a scripted placement')
     args = parser.parse_args()
 
     if args.interactive and args.all:
