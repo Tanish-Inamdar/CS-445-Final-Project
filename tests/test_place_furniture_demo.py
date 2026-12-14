@@ -62,7 +62,8 @@ class DemoTests(unittest.TestCase):
 
     def test_closing_selection_window_cancels_and_cleans_up(self):
         room = np.zeros((20, 20, 3), dtype=np.uint8)
-        with patch.object(demo.cv2, 'namedWindow'), patch.object(demo.cv2, 'setMouseCallback'), \
+        with patch.object(demo.cv2, 'namedWindow'), patch.object(demo.cv2, 'resizeWindow'), \
+                patch.object(demo.cv2, 'setMouseCallback'), patch.object(demo.cv2, 'setWindowTitle'), \
                 patch.object(demo.cv2, 'imshow'), patch.object(demo.cv2, 'waitKey', return_value=-1), \
                 patch.object(demo.cv2, 'getWindowProperty', return_value=0), \
                 patch.object(demo.cv2, 'destroyAllWindows') as destroy:
@@ -79,7 +80,7 @@ class DemoTests(unittest.TestCase):
             scene.write_text(json.dumps(annotation))
             args = Namespace(
                 dataset=dataset, output=Path(folder) / 'output', scene=scene,
-                all=False, interactive=False, world=None, furniture='sofa',
+                all=False, interactive=False, blend=False, world=None, furniture='sofa',
                 height_px=135, baseline_height=120, angle=0,
             )
             with self.assertRaisesRegex(ValueError, 'Use --world'):
@@ -92,6 +93,31 @@ class DemoTests(unittest.TestCase):
             self.assertEqual(records[0]['world_xy'], args.world)
             self.assertEqual(records[0]['target_height_px'], 135)
             self.assertTrue((args.output / records[0]['files']['comparison']).is_file())
+
+    def test_interactive_click_saves_a_blended_placement_with_the_scene_mask(self):
+        dataset = demo.DEFAULT_DATASET
+        click = [480, 460]
+        with TemporaryDirectory() as folder:
+            args = Namespace(
+                dataset=dataset, output=Path(folder), scene='synthetic/room01.json',
+                all=False, interactive=True, blend=False, world=None, furniture='sofa',
+                height_px=135, baseline_height=120, angle=0,
+            )
+            with patch.object(demo.room_selection_tool, 'select_points',
+                              return_value={'placement': click}) as picker, \
+                    patch.object(demo.compositing, 'composite',
+                                 wraps=demo.compositing.composite) as composite:
+                demo.run(args)
+
+            picker.assert_called_once()
+            composite.assert_called_once()
+            mask = composite.call_args.args[2]
+            expected_mask = demo.read_image(dataset / 'masks/room01_occlusion.png',
+                                            demo.cv2.IMREAD_GRAYSCALE)
+            np.testing.assert_array_equal(mask, expected_mask)
+            records = json.loads((args.output / 'placements.json').read_text())
+            np.testing.assert_allclose(records[0]['anchor_pixel'], click)
+            self.assertTrue((args.output / records[0]['files']['blended']).is_file())
 
 
 if __name__ == '__main__':

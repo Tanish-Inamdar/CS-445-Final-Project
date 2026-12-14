@@ -1,62 +1,41 @@
+"""Select floor markers and a height reference in a room photograph."""
 
-# Description: This tool modifies the json file associated with the image of a real room.
-# this tool selects a room and saves the floor marks/points in the json file.
-
-
-# Tool that handles simple operations:
-# [X]    1: select a room from the saved list (real rooms)
-# [X]    2: Open the image selected of a room and select all the required points (A-D) and (E-H) and stick (base, top)
-# [X]    3: Save those points to real/calibration/room0?.json file.
-
-
+import argparse
 import json
 from pathlib import Path
+
 import cv2
 
-ROOT = Path(__file__).resolve().parents[1]          # dataset folder 
+ROOT = Path(__file__).resolve().parents[1]
 ROOMS_DIR = ROOT / "real" / "calibration"
 IMAGES_DIR = ROOT / "real" / "rooms"
-POINT_LABELS = ["A", "B", "C", "D", "E", "F", "G", "H", "base", "top"]
+POINT_LABELS = ("A", "B", "C", "D", "E", "F", "G", "H", "base", "top")
 
-# get a list of rooms:
+
 def get_rooms():
 
     rooms = []
     for path in sorted(ROOMS_DIR.glob("room*.json")):
-        rooms.append(path.stem)   # formats: "room01.json" -> "room01"
+        rooms.append(path.stem)
 
     return rooms
 
-# open the image of a room
-def open_image(room):
 
+def open_image(room):
     image_path = IMAGES_DIR / f"{room}.jpg"
     image = cv2.imread(str(image_path))
     if image is None:
         raise FileNotFoundError(f"Could not open {image_path}")
     return image
 
-# displays the image on screen
-def show_image(image, title="room"):
-    cv2.namedWindow(title, cv2.WINDOW_NORMAL)   # lets you resize the window
-    cv2.imshow(title, image)
-    cv2.waitKey(2000)              # waits milisecs
-    cv2.destroyAllWindows()
 
-# select points in image
 def select_points(image, labels=POINT_LABELS, title="select points"):
+    """Return the selected points by label in original image coordinates."""
 
-    # instructions: 
-    #Select points in order and return {label: [x, y]} in original image pixels. 
-
-    #Scroll up to zoom in at the cursor. Scroll down to zoom out.
-    #Left-click to select a point. Right-click to undo. Press Esc to cancel.
-    
     points = []
     h, w = image.shape[:2]
 
-    # Fit the initial view on screen 
-    display_scale = min(1.0, 1800 / w, 1000 / h)
+    display_scale = min(1.0, 1200 / w, 800 / h)
     view_w = max(1, round(w * display_scale))
     view_h = max(1, round(h * display_scale))
 
@@ -70,9 +49,7 @@ def select_points(image, labels=POINT_LABELS, title="select points"):
     def redraw():
         crop = image[y0:y0 + crop_h, x0:x0 + crop_w]
 
-        # select one interpolation- blur or real 
         interpolation = cv2.INTER_AREA if crop_w > view_w else cv2.INTER_LINEAR
-        #interpolation = cv2.INTER_AREA if crop_w > view_w else cv2.INTER_NEAREST
         canvas = cv2.resize(crop, (view_w, view_h), interpolation=interpolation)
 
         for label, (x, y) in zip(labels, points):
@@ -147,29 +124,22 @@ def select_points(image, labels=POINT_LABELS, title="select points"):
             redraw()
 
     cv2.namedWindow(title, cv2.WINDOW_NORMAL)
-    cv2.resizeWindow(title, view_w, view_h)
-    cv2.setMouseCallback(title, on_mouse)
-    redraw()
+    try:
+        cv2.resizeWindow(title, view_w, view_h)
+        cv2.setMouseCallback(title, on_mouse)
+        redraw()
+        while True:
+            key = cv2.waitKey(20) & 0xFF
+            if key == 27 or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+                return None
+            if len(points) == len(labels) and key != 255:
+                return {label: [x, y] for label, (x, y) in zip(labels, points)}
+    finally:
+        cv2.destroyAllWindows()
 
-    result = None
-    while True:
-        key = cv2.waitKey(20) & 0xFF
 
-        if cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
-            break
-        if key == 27:  # Esc
-            break
-        if len(points) == len(labels) and key != 255:
-            result = {label: [x, y] for label, (x, y) in zip(labels, points)}
-            break
-
-    cv2.destroyAllWindows()
-    return result
-
-# save the selected points into json file:
 def save_points(room, points, image):
-
-    # Write the clicked pixels into real/calibration/roomXX.json. 
+    # Write the clicked pixels into real/calibration/roomXX.json.
     # Every other field stays the same
     json_path = ROOMS_DIR / f"{room}.json"
     data = json.loads(json_path.read_text(encoding="utf-8"))
@@ -208,40 +178,27 @@ def save_points(room, points, image):
     return True
 
 
-# main 
-
 def main(room):
-
-    #this is main:
-    print("this is main")
-
-    # selected room:
-    print(f"selected room: {room}")
-
-    # opens room image:
     image = open_image(room)
-    # show image:
-    show_image(image, room)
-
-    # select points:
-    points = select_points(image)
+    points = select_points(image, title=room)
     if points is None:
         print("Cancelled, nothing saved")
         return
-    for label, (x, y) in points.items():
-        print(f"{label:>6}: ({x}, {y})")
-
-    # save to json file:
     save_points(room, points, image)
-    
 
 
 if __name__ == "__main__":
-
-    # default data:
     rooms = get_rooms()
-    print(f"Select a room from this list: {rooms}")
-    room_input = input("open room: ")
-
-
-    main(room_input)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("room", nargs="?", help="Room name such as room01")
+    args = parser.parse_args()
+    room = args.room
+    if room is None:
+        print(f"Available rooms: {', '.join(rooms)}")
+        room = input("Open room: ").strip()
+    if room not in rooms:
+        parser.error(f"Choose a room from: {', '.join(rooms)}")
+    try:
+        main(room)
+    except (OSError, ValueError, KeyError, cv2.error) as error:
+        parser.error(str(error))

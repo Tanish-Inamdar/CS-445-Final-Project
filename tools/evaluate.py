@@ -15,6 +15,7 @@ from tools.place_furniture import (
     DEFAULT_BASELINE_HEIGHT,
     approximate_height,
     fit_floor_homography,
+    read_foreground_mask,
     read_image,
     save_image,
 )
@@ -26,10 +27,16 @@ BASELINE_FRACTION = DEFAULT_BASELINE_HEIGHT / 720
 PANEL_WIDTH = 960
 
 def placement_errors(H, test):
+    world_points = np.asarray(test['world_points'], dtype=float)
+    image_points = np.asarray(test['image_points'], dtype=float)
+    if (world_points.ndim != 2 or world_points.shape[1] != 2 or
+            len(world_points) == 0 or image_points.shape != world_points.shape or
+            not np.isfinite(world_points).all() or not np.isfinite(image_points).all()):
+        raise ValueError('Held-out points must be filled in as matching pairs')
     errors = []
-    for world_xy, image_xy in zip(test['world_points'], test['image_points']):
+    for world_xy, image_xy in zip(world_points, image_points):
         predicted = placement.project_floor(H, world_xy)
-        errors.append(float(np.linalg.norm(predicted - np.asarray(image_xy))))
+        errors.append(float(np.linalg.norm(predicted - image_xy)))
     return errors
 
 def true_height_px(camera, world_xy, height_m):
@@ -61,10 +68,16 @@ def run(args):
     output_dir = args.output.resolve()
     assets = json.loads((root / 'furniture/metadata.json').read_text())
     table = next(metadata for metadata in assets if metadata['id'] == 'table')
-    scene_files = (sorted((root / 'synthetic').glob('*.json')) +
-                   sorted((root / 'real/calibration').glob('*.json')))
+    real_scenes = sorted((root / 'real/calibration').glob('*.json'))
+    if args.real_only:
+        if not real_scenes:
+            raise ValueError('No real-room annotations found')
+        scene_files = real_scenes
+    else:
+        scene_files = sorted((root / 'synthetic').glob('*.json')) + real_scenes
 
     error_lines = []
+    all_errors = []
     height_errors = {'geometry': [], 'baseline': []}
     summary_rows = []
 
@@ -73,6 +86,7 @@ def run(args):
         H = fit_floor_homography(annotation['calibration'])
         baseline_height = BASELINE_FRACTION * annotation['image_height']
         errors = placement_errors(H, annotation['test'])
+        all_errors.extend(errors)
         error_lines.append(f"  {annotation['id']:<12} mean {np.mean(errors):5.2f}, "
                            f"max {np.max(errors):5.2f}")
         # Only synthetic scenes have the true camera, so only they get a height error.
@@ -92,12 +106,13 @@ def run(args):
 
         room_path = root / annotation['image']
         if not room_path.is_file():
+            if args.real_only:
+                raise FileNotFoundError(f'Room image is missing: {room_path}')
             continue
         room = read_image(room_path)
-        foreground_mask = None
-        if annotation.get('occlusion_mask'):
-            foreground_mask = read_image(root / annotation['occlusion_mask'],
-                                         cv2.IMREAD_GRAYSCALE)
+        if room.shape[:2] != (annotation['image_height'], annotation['image_width']):
+            raise ValueError(f'Image size does not match annotations: {scene_file}')
+        foreground_mask = read_foreground_mask(root, annotation)
 
         # A far table shows the baseline's size error most clearly.
         furniture = read_image(root / table['image'], cv2.IMREAD_UNCHANGED)
@@ -108,12 +123,17 @@ def run(args):
         ))
 
     lines = ['Placement error on held-out points E-H (pixels)'] + error_lines
-    lines.append('')
-    lines.append('Height error vs. ground truth, synthetic rooms (percent)')
-    for method, values in height_errors.items():
-        lines.append(f'  {method:<12} mean {np.mean(values):5.1f}, max {np.max(values):5.1f}')
+    if args.real_only:
+        lines.append(f'  Overall ({len(all_errors)} points across {len(summary_rows)} views) '
+                     f'mean {np.mean(all_errors):.2f}, max {np.max(all_errors):.2f}')
+    if height_errors['geometry']:
+        lines.extend(['', 'Height error vs. ground truth, synthetic rooms (percent)'])
+        for method, values in height_errors.items():
+            lines.append(f'  {method:<12} mean {np.mean(values):5.1f}, max {np.max(values):5.1f}')
     summary = '\n'.join(lines)
 
+    if not summary_rows:
+        raise ValueError('No room photos found for the comparison sheet')
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / 'summary.txt').write_text(summary + '\n')
     save_image(output_dir / 'summary.jpg', np.vstack(summary_rows))
@@ -126,6 +146,8 @@ def main():
     )
     parser.add_argument('--dataset', type=Path, default=DEFAULT_DATASET)
     parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument('--real-only', action='store_true',
+                        help='Evaluate only real-room annotations and require their photos')
     args = parser.parse_args()
 
     try:
